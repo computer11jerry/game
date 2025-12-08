@@ -1,0 +1,8 @@
+{
+  "name": "noic-academy-chatbot",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/chatbot.test.js"
+  }
+}
