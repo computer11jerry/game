@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOIC Academy Recruitment Chatbot</title>
+    <meta
+      name="description"
+      content="Interactive assistant that guides prospective students through NOIC Academy programs, admissions, and campus life."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="chatbot.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">NOIC Academy · Markham & Global Online Campus</p>
+          <h1>Recruitment Chatbot</h1>
+          <p class="hero__lead">
+            Ask about programs, admissions timelines, online and on-campus learning,
+            residence, scholarships, and student life. Answers are grounded in
+            highlights from <a href="https://noic.ca/" target="_blank" rel="noreferrer">noic.ca</a>
+            so you can move from curiosity to application with confidence.
+          </p>
+          <ul class="hero__stats">
+            <li>
+              <span class="hero__stat-value">100%</span>
+              <span class="hero__stat-label">University acceptance</span>
+            </li>
+            <li>
+              <span class="hero__stat-value">82%</span>
+              <span class="hero__stat-label">Scholarship recipients</span>
+            </li>
+            <li>
+              <span class="hero__stat-value">15</span>
+              <span class="hero__stat-label">Average class size</span>
+            </li>
+          </ul>
+          <div class="hero__actions">
+            <a class="button button--primary" href="https://noic.ca/apply/" target="_blank" rel="noreferrer">
+              Apply at NOIC.ca
+            </a>
+            <a class="button button--ghost" href="https://noic.ca/contact-us/" target="_blank" rel="noreferrer">
+              Contact Admissions
+            </a>
+          </div>
+        </div>
+        <div class="hero__badge">
+          <span>Ontario Secondary School Diploma (OSSD)</span>
+          <strong>Ministry inspected · Cambridge & Pearson authorized</strong>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="chat-panel" aria-label="Chatbot conversation">
+          <header class="chat-panel__header">
+            <div>
+              <p class="chat-panel__eyebrow">NOIC Virtual Admission Advisor</p>
+              <h2>Let’s plan your pathway</h2>
+              <p>Use the quick topics or ask anything in your own words.</p>
+            </div>
+            <div class="chat-panel__status" aria-live="polite">
+              <span class="status-dot"></span>
+              Online
+            </div>
+          </header>
+
+          <div class="chat-panel__prompts" data-prompts></div>
+
+          <div class="chat-panel__feed" id="chatFeed" role="log" aria-live="polite"></div>
+
+          <form class="chat-panel__form" data-chat-form>
+            <label class="sr-only" for="chatInput">Ask a question</label>
+            <input
+              id="chatInput"
+              name="message"
+              type="text"
+              placeholder="Ask about admissions, OSSD requirements, scholarships..."
+              autocomplete="off"
+              required
+              data-chat-input
+            />
+            <button type="submit" class="button button--primary">Send</button>
+          </form>
+        </section>
+
+        <aside class="insights-panel" aria-label="NOIC highlights">
+          <div class="insight-card">
+            <p class="eyebrow">Academic pathways</p>
+            <h3>OSSD · IGCSE · A-Level · IBDP</h3>
+            <p>
+              Study on campus in Markham or join blended online cohorts supported by certified Ontario teachers,
+              mentors, and global partner institutions.
+            </p>
+            <a href="https://noic.ca/igcse-a-levels/" target="_blank" rel="noreferrer">Explore course lists</a>
+          </div>
+          <div class="insight-card">
+            <p class="eyebrow">Student success</p>
+            <ul>
+              <li>Average of 10+ university offers per graduate.</li>
+              <li>Scholarships exceed $2M annually for the graduating class.</li>
+              <li>Personalized mentor program plus university application coaching.</li>
+            </ul>
+          </div>
+          <div class="insight-card">
+            <p class="eyebrow">Support & residence</p>
+            <p>
+              Residence at 1760 Finch Ave E, North York plus homestay partners.
+              24/7 pastoral care, dedicated guidance counsellors, and daily academic check-ins.
+            </p>
+            <a href="https://noic.ca/residence/" target="_blank" rel="noreferrer">See residence details</a>
+          </div>
+        </aside>
+
+        <section class="log-panel" aria-label="Visit log and export">
+          <div class="log-panel__header">
+            <div>
+              <p class="eyebrow">Visit activity</p>
+              <h2>Contact capture & transcript export</h2>
+              <p>
+                Every visitor question plus their contact information is captured below so the admissions team can
+                download a timestamped log or read it directly on this page.
+              </p>
+            </div>
+            <div class="log-panel__actions">
+              <button type="button" class="button button--ghost" data-clear-log>Reset log</button>
+              <button type="button" class="button button--primary" data-download-log>Download log</button>
+            </div>
+          </div>
+
+          <form class="log-panel__form" data-contact-form>
+            <div class="form-field">
+              <label for="contactEmail">Visitor email</label>
+              <input
+                id="contactEmail"
+                type="email"
+                placeholder="student@example.com"
+                autocomplete="email"
+                data-contact-email
+              />
+            </div>
+            <div class="form-field">
+              <label for="contactPhone">Visitor phone</label>
+              <input
+                id="contactPhone"
+                type="tel"
+                placeholder="+1 905 472 2002"
+                autocomplete="tel"
+                data-contact-phone
+              />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="button button--primary">Save contact</button>
+              <p class="form-hint" data-contact-feedback aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="log-panel__summary">
+            <h3>Contact summary</h3>
+            <p data-contact-summary>No contact details captured yet.</p>
+          </div>
+
+          <div class="log-panel__feed" data-log-feed aria-live="polite">
+            <p class="log-panel__empty">Visitor questions will appear here.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
