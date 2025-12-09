@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admission Requirements Chatbot</title>
+    <style>
+      :root {
+        font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        color: #0b1f33;
+        background-color: #f6f8fa;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .app-shell {
+        width: min(960px, 95vw);
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 30px 60px rgba(15, 30, 70, 0.12);
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        overflow: hidden;
+      }
+
+      aside {
+        padding: 2rem;
+        background: linear-gradient(160deg, #0b5ed7, #1f8ef1);
+        color: #fff;
+      }
+
+      aside h1 {
+        margin: 0 0 1rem;
+        font-size: 1.8rem;
+      }
+
+      aside p {
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      .chat-panel {
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1rem;
+      }
+
+      .chat-log {
+        flex: 1;
+        overflow-y: auto;
+        border: 1px solid rgba(15, 30, 70, 0.12);
+        border-radius: 12px;
+        padding: 1rem;
+        background: #fdfefe;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .bubble {
+        max-width: 80%;
+        padding: 0.9rem 1.1rem;
+        border-radius: 14px;
+        line-height: 1.5;
+      }
+
+      .bubble.user {
+        align-self: flex-end;
+        background: #0b5ed7;
+        color: #fff;
+        border-bottom-right-radius: 4px;
+      }
+
+      .bubble.bot {
+        align-self: flex-start;
+        background: #f3f6fb;
+        border-bottom-left-radius: 4px;
+      }
+
+      .composer {
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .composer input {
+        flex: 1;
+        border: 1px solid rgba(15, 30, 70, 0.16);
+        border-radius: 999px;
+        padding: 0.9rem 1.2rem;
+        font-size: 1rem;
+      }
+
+      .composer button {
+        border: none;
+        border-radius: 999px;
+        padding: 0 1.6rem;
+        font-size: 1rem;
+        font-weight: 600;
+        background: #0b5ed7;
+        color: #fff;
+        cursor: pointer;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .composer button:hover {
+        box-shadow: 0 10px 20px rgba(11, 94, 215, 0.2);
+      }
+
+      .info-section ul {
+        padding-left: 1.2rem;
+        margin: 0.5rem 0 1rem;
+      }
+
+      .info-section li {
+        margin-bottom: 0.25rem;
+      }
+
+      @media (max-width: 860px) {
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+
+        aside {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside>
+        <h1>NOIC Academy Bot</h1>
+        <p>
+          Ask about admission requirements, documents, or English proficiency.
+          Type a question like "What are the prerequisites?" to see the bot in
+          action.
+        </p>
+      </aside>
+      <section class="chat-panel">
+        <div id="chatLog" class="chat-log"></div>
+        <form id="composer" class="composer">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Ask me anything about requirements..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </div>
+
+    <script>
+      const knowledgeBase = [
+        {
+          id: "requirements",
+          keywords: [
+            "requirement",
+            "need",
+            "prerequisite",
+            "qualification",
+            "eligibility",
+            "what do i need",
+          ],
+          response: `
+            <div class="info-section">
+                <h3>Admission Requirements</h3>
+                <p><strong>Academic Requirements:</strong></p>
+                <ul>
+                    <li>Completed application form</li>
+                    <li>Official transcripts from previous 2-3 years</li>
+                    <li>Minimum GPA of 75% (B average) or equivalent</li>
+                    <li>Good academic standing</li>
+                </ul>
+                <br>
+                <p><strong>English Language Requirements:</strong></p>
+                <ul>
+                    <li>IELTS: Minimum 5.5 (or equivalent)</li>
+                    <li>TOEFL: Minimum 70 (or equivalent)</li>
+                    <li>Duolingo: Minimum 95 (or equivalent)</li>
+                    <li>English proficiency test may be waived for native speakers</li>
+                </ul>
+                <br>
+                <p><strong>Required Documents:</strong></p>
+                <ul>
+                    <li>✅ Application form</li>
+                    <li>✅ Academic transcripts (translated if not in English)</li>
+                    <li>✅ English proficiency test results</li>
+                    <li>✅ Passport copy</li>
+                    <li>✅ 2-3 Recommendation letters</li>
+                    <li>✅ Personal statement/essay</li>
+                    <li>✅ Application fee payment</li>
+                </ul>
+                <br>
+                <p><strong>Additional Requirements for International Students:</strong></p>
+                <ul>
+                    <li>Study permit (for students studying in Canada)</li>
+                    <li>Guardian information (if under 18)</li>
+                    <li>Medical insurance</li>
+                </ul>
+            </div>
+          `,
+        },
+        {
+          id: "fallback",
+          keywords: [],
+          response:
+            "I can help with admission requirements, documents, and language criteria. Could you rephrase your question?",
+        },
+      ];
+
+      const chatLog = document.getElementById("chatLog");
+      const messageInput = document.getElementById("messageInput");
+      const composer = document.getElementById("composer");
+
+      const appendBubble = (role, content, { allowHtml = false } = {}) => {
+        const bubble = document.createElement("div");
+        bubble.className = `bubble ${role}`;
+        if (allowHtml) {
+          bubble.innerHTML = content;
+        } else {
+          bubble.textContent = content;
+        }
+        chatLog.appendChild(bubble);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      };
+
+      const classifyMessage = (text) => {
+        const normalized = text.toLowerCase();
+        return (
+          knowledgeBase.find((entry) =>
+            entry.keywords.some((keyword) => normalized.includes(keyword))
+          ) || knowledgeBase.find((entry) => entry.id === "fallback")
+        );
+      };
+
+      const handleMessage = (event) => {
+        event.preventDefault();
+        const message = messageInput.value.trim();
+        if (!message) return;
+
+        appendBubble("user", message);
+        const { response, id } = classifyMessage(message);
+        appendBubble("bot", response, { allowHtml: id === "requirements" });
+
+        if (id === "fallback") {
+          appendBubble(
+            "bot",
+            "Try asking things like: 'What are the admission requirements?'"
+          );
+        }
+
+        messageInput.value = "";
+        messageInput.focus();
+      };
+
+      composer.addEventListener("submit", handleMessage);
+      appendBubble(
+        "bot",
+        "Hi there! Ask me about admission requirements or required documents."
+      );
+    </script>
+  </body>
+</html>
